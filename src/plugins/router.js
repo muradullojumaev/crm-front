@@ -18,17 +18,20 @@ const routes = [
     },
     {
         path: '/login',
-        component: ()       => import('@/pages/LoginPage.vue'),
+        component: () => import('@/pages/LoginPage.vue'),
         meta: {
-            layout: defineAsyncComponent(()  => import('@/Layouts/DefaultLayout.vue'))
+            layout: defineAsyncComponent(() => import('@/Layouts/DefaultLayout.vue'))
         }
     }
 ]
 
-export default createRouter(   {
+export default createRouter({
     history: createWebHistory(),
     routes
-})
+});
+
+
+
 
 
 

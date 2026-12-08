@@ -1,25 +1,43 @@
-<script setup lang="ts" xmlns="http://www.w3.org/1999/html">
+<script setup>
+import Forminput from "@/components/tags/Forminput.vue";
+import FormButton from "@/components/tags/FormButton.vue";
+import {reactive, ref} from "vue";
+import axios from "axios";
 
+let isLoading = ref(false);
+let authorization = reactive({
+    email: "",
+    password: ""
+})
+
+function auth() {
+    isLoading.value = true;
+    axios.post( 'http://localhost:8505/api/users/auth', authorization)
+        .then((response) => {
+            console.log('token olindi')
+            localStorage.setItem('token',response.data.token)
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+
+}
 </script>
 
 <template>
         <div class="row vh-100 justify-content-center align-items-center"></div>
         <div class="col-12 col-sm-8 col-md-6 col-xl-4"></div>
           <h1 class="text-center">Kirish</h1>
+          <form @submit.prevent="auth"></form>
         <form>
-        <div class="mb-3">
-            <label for="email" class="form-label">Email</label>
-            <input type="email" class="form-control" id="email">
-        </div>
-        <div class="mb-3">
-            <label for="Password" class="form-label">Parol</label>
-            <input type="text" class="form-control" id="password">
-        </div>
+            <form @submit.prevent="auth">
+            <Forminput v-model="authorization.email" props-id="Email" label-name="Email" input-type="email"/>
+            <Forminput v-model="authorization.password" props-id="pasword" label-name="Parol"/>
+
         <div class="text-end">
-            <button type="button" class="btn btn-primary" style="min-width: 25%"></button>
-              <span>Kirish</span>
-              <span class="spinner-border spinner-border-sm text-light"></span>
+            <FormButton @click="auth()" :loading="isLoading" text="Kirish" class="btn-primary" />
         </div>
+        </form>
         </form>
 </template>
 
