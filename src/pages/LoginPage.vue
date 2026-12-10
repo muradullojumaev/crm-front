@@ -2,8 +2,11 @@
 import Forminput from "@/components/tags/Forminput.vue";
 import FormButton from "@/components/tags/FormButton.vue";
 import {reactive, ref} from "vue";
-import axios from "axios";
+import {useAuthorization} from "@/stores/authorization.js";
+import {useRouter} from "vue-router";
 
+const router = useRouter()
+console.log(router)
 let isLoading = ref(false);
 let authorization = reactive({
     email: "",
@@ -11,16 +14,11 @@ let authorization = reactive({
 })
 
 function auth() {
-    isLoading.value = true;
-    axios.post( 'http://localhost:8505/api/users/auth', authorization)
-        .then((response) => {
-            console.log('token olindi')
-            localStorage.setItem('token',response.data.token)
+    isLoading.value = true
+    useAuthorization().userAuth(authorization)
+        .then(() => {
+            router.push("/");
         })
-        .catch((error) => {
-            console.log(error)
-        })
-
 }
 </script>
 
