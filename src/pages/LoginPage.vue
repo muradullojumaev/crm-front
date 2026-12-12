@@ -1,5 +1,5 @@
 <script setup>
-import Forminput from "@/components/tags/Forminput.vue";
+import FormInput from "@/components/tags/FormInput.vue";
 import FormButton from "@/components/tags/FormButton.vue";
 import {reactive, ref} from "vue";
 import {useAuthorization} from "@/stores/authorization.js";
@@ -23,20 +23,19 @@ function auth() {
 </script>
 
 <template>
-        <div class="row vh-100 justify-content-center align-items-center"></div>
-        <div class="col-12 col-sm-8 col-md-6 col-xl-4"></div>
-          <h1 class="text-center">Kirish</h1>
-          <form @submit.prevent="auth"></form>
-        <form>
-            <form @submit.prevent="auth">
-            <Forminput v-model="authorization.email" props-id="Email" label-name="Email" input-type="email"/>
-            <Forminput v-model="authorization.password" props-id="pasword" label-name="Parol"/>
+        <div class="row vh-100 justify-content-center align-items-center">
+            <div class="col-12 col-sm-8 col-md-6 col-xl-4">
+                <h1 class="text-center">Kirish</h1>
+                <form @submit.prevent="auth">
+                    <FormInput v-model="authorization.email" props-id="Email" label-name="Email" input-type="email" />
+                    <FormInput v-model="authorization.password" props-id="Password" label-name="Parol" />
 
-        <div class="text-end">
-            <FormButton @click="auth()" :loading="isLoading" text="Kirish" class="btn-primary" />
+                    <div class="text-end">
+                        <FormButton :loading="isLoading" text="Kirish" class="btn-primary" />
+                    </div>
+                </form>
+            </div>
         </div>
-        </form>
-        </form>
 </template>
 
 <style scoped>

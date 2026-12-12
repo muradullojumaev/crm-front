@@ -1,19 +1,16 @@
 import axios from "axios";
 
-const client = axios.create({
-    baseURL: 'http://localhost:8505/api/',
-    headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/ld+json'
-    }
-});
+axios.interceptors.request.use( (config) => {
+    config.headers.Authorization =  'Bearer'  + localStorage.getItem('token');
+    config.headers['Content-Type'] = "application/ld+json";
 
-client.interceptors.request.use((config) => {
-    const token = localStorage.getItem('token');
-    if (token) {
-        config.headers.Authorization = 'Bearer ' + token;
-    }
+   if (config.method.toLowerCase()  === 'patch') {
+       config.headers['Content-Type'] = 'application/merge-patch+json';
+   }
+
+    config.baseURL = 'http://localhost:8505/api';
+
     return config;
 });
 
-export { client };
+export {axios  as client};
