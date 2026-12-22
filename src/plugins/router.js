@@ -1,66 +1,62 @@
-import {createRouter, createWebHistory} from "vue-router";
-import {defineAsyncComponent} from "vue";
+import { createRouter, createWebHistory } from 'vue-router';
+import { defineAsyncComponent } from 'vue';
 
-const ifAuthorized = (to,from)  => {
-    if (localStorage.getItem ('token') !==null) {
+const ifAuthorized = (to, from) => {
+    if (localStorage.getItem('token') !== null) {
         return true;
     } else {
         return '/login';
     }
-}
+};
 
-const ifNotAuthorized = (to,from)  => {
-    if (localStorage.getItem('token') == null) {
+const ifNotAuthorized = (to, from) => {
+    if (localStorage.getItem('token') === null) {
         return true;
     } else {
-        return '/login';
+        return '/';
     }
-}
-const routes  = [
+};
+
+const routes = [
     {
         path: '/',
-        component: ()  => import('@/pages/HomePage.vue'),
+        redirect: '/companies'
+    },
+    {
+        path: '/companies',
+        component: () => import('@/pages/CompaniesPage.vue'),
         meta: {
-            layout: defineAsyncComponent(()  =>  import('@/layouts/DefaultLayout.vue'))
+            layout: defineAsyncComponent(() => import('@/layouts/DefaultLayout.vue'))
         },
         beforeEnter: ifAuthorized
     },
     {
-        path: '/book-info',
-        component: ()   => import('@/pages/BookInfoPage.vue'),
+        path: '/clients',
+        component: () => import('@/pages/ClientsPage.vue'),
         meta: {
-            layout: defineAsyncComponent(()   => import('@/layouts/DefaultLayout.vue'))
+            layout: defineAsyncComponent(() => import('@/layouts/DefaultLayout.vue'))
+        },
+        beforeEnter: ifAuthorized
+    },
+    {
+        path: '/users',
+        component: () => import('@/pages/UsersPage.vue'),
+        meta: {
+            layout: defineAsyncComponent(() => import('@/layouts/DefaultLayout.vue'))
         },
         beforeEnter: ifAuthorized
     },
     {
         path: '/login',
-        component: ()   => import('@/pages/LoginPage.vue'),
+        component: () => import('@/pages/LoginPage.vue'),
         meta: {
-            layout: defineAsyncComponent(()   => import('@/layouts/BlankLayout.vue'))
+            layout: defineAsyncComponent(()   => import('@/layouts/DefaultLayout.vue'))
         },
         beforeEnter: ifNotAuthorized
-    },
-    {
-        path: '/category-edit',
-        component: ()   => import('@/pages/EditCategoryPage.vue'),
-        meta: {
-            layout: defineAsyncComponent(()   =>  import('@/layouts/DefaultLayout.vue'))
-        },
-        beforeEnter: ifAuthorized
-    },
-    {
-        path: '/create-book',
-        component: ()    => import('@/pages/CreateBookPage.vue'),
-        meta: {
-            layout: defineAsyncComponent(  ()  => import('@/layouts/DefaultLayout.vue'))
-        },
-        beforeEnter: ifAuthorized
-    },
-    ]
-    const router = createRouter({
-        history: createWebHistory(),
-        routes
-    })
+    }
+];
 
-export default router
+export default createRouter({
+    history: createWebHistory(),
+    routes
+});

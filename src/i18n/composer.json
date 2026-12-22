@@ -1,0 +1,14 @@
+{
+  "name": "vendor_name/i18n",
+  "description": "description",
+  "minimum-stability": "stable",
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "Lenovo PC",
+      "email": "email@example.com"
+    }
+  ],
+  "require": {
+  }
+}
