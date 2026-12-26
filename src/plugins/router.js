@@ -53,9 +53,33 @@ const routes = [
             layout: defineAsyncComponent(()   => import('@/layouts/DefaultLayout.vue'))
         },
         beforeEnter: ifNotAuthorized
+    },
+
+   {
+        path: '/register',
+        component: ()      => import('@/pages/RegisterPage.vue'),
+        meta: {
+            layout: defineAsyncComponent( ()  => import('@/layouts/DefaultLayout.vue'))
+       },
+       beforeEnter: ifNotAuthorized
+   },
+    {
+        path: '/user-info',
+        component: () => import('@/pages/UserInfoPage.vue'),
+        meta: {
+            layout: defineAsyncComponent(() => import('@/layouts/DefaultLayout.vue'))
+        },
+        beforeEnter: ifAuthorized
+    },
+    {
+        path: '/settings',
+        component: () => import('@/pages/SettingsPage.vue'),
+        meta: {
+            layout: defineAsyncComponent(() => import('@/layouts/DefaultLayout.vue'))
+        },
+        beforeEnter: ifAuthorized
     }
 ];
-
 export default createRouter({
     history: createWebHistory(),
     routes

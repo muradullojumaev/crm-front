@@ -36,6 +36,16 @@ function auth() {
                 </form>
             </div>
         </div>
+    <p class="mt-3 text-center">
+        Hisobingiz yo'qmi?
+        <router-link to="/register">Ro'yxatdan o'tish</router-link>
+    </p>
+    <div class="mt-3 text-center">
+        <span>Hisobingiz yo&apos;qmi? </span>
+        <router-link to="/register" class="text-info text-decoration-none">
+            Ro&apos;yxatdan o&apos;tish
+        </router-link>
+    </div>
 </template>
 
 <style scoped>
