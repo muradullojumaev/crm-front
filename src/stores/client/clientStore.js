@@ -34,7 +34,7 @@ export const useClientStore = defineStore('clientStore', () => {
         const clientName = data.fullName ? data.fullName : (data.fullname ? data.fullname : data.name);
         const companyIri = data.companyId ? '/api/companies/' + data.companyId : null;
         const payload = {
-            fullName: clientName,
+            fullname: clientName,
             phone: data.phone,
             email: data.email,
             Company: companyIri

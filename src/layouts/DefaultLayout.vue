@@ -1,7 +1,9 @@
 <script setup>
 import { useRouter } from "vue-router"
+import {ref} from 'vue'
 
 const router = useRouter()
+const avatarUrl = ref("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23dbeafe'/><circle cx='50' cy='38' r='16' fill='%23f5cba7'/><path d='M34 36 C34 24 66 24 66 36 C66 28 34 28 34 36 Z' fill='%232c3e50'/><path d='M22 92 C22 70 78 70 78 92' fill='%23e74c3c'/></svg>")
 
 function logout() {
     localStorage.removeItem("token")
@@ -17,14 +19,24 @@ function logout() {
             class="d-flex flex-column justify-content-between align-items-center bg-white border-end py-3"
             style="width: 72px; min-width: 72px;"
         >
-            <!-- Yuqori qism: Logotip va asosiy bo'limlar -->
+            <!-- Yuqori qism: Logotip, Avatar va asosiy bo'limlar -->
             <div class="d-flex flex-column align-items-center gap-4 w-100">
                 <router-link to="/" class="text-decoration-none fw-bold fs-5" style="color: #2185d0;">
                     Inc
                 </router-link>
 
+                <!-- Foydalanuvchi avatari -->
+                <router-link to="/settings" class="my-1">
+                    <img
+                        src="/img/male_boy_person_people_avatar_icon_159358.png"
+                        alt="Avatar"
+                        width="40"
+                        height="40"
+                        class="rounded-circle object-fit-cover mx-auto d-block"
+                    />
+                </router-link>
+
                 <nav class="d-flex flex-column align-items-center gap-3 w-100 mt-2">
-                    <!-- Kompaniyalar (4 ta kvadrat ikonka) -->
                     <router-link
                         to="/"
                         class="btn btn-link text-secondary p-2 rounded"
@@ -84,7 +96,6 @@ function logout() {
                     </router-link>
                 </nav>
             </div>
-
             <!-- Pastki qism: Sozlamalar (/settings) va Chiqish -->
             <div class="d-flex flex-column align-items-center gap-3 w-100">
                 <router-link

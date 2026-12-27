@@ -8,6 +8,7 @@ const router = useRouter()
 const fullName = ref("")
 const email = ref("")
 const password = ref("")
+const age = ref("")
 const imageFile = ref(null)
 const isLoading = ref(false)
 
@@ -31,28 +32,29 @@ async function register() {
 
     isLoading.value = true
     try {
-        // "Muradullo Jumaev" ni ism (givenname) va familiya (familyname) ga ajratamiz
         const nameParts = fullName.value.trim().split(" ")
         const firstName = nameParts[0]
         const lastName = nameParts.length > 1 ? nameParts.slice(1).join(" ") : firstName
 
+        const formData = new FormData()
+        formData.append("email", email.value)
+        formData.append("password", password.value)
+        formData.append("givenname", firstName)
+        formData.append("familyname", lastName)
+        formData.append("gender", "male")
+        if (age.value !== "" && age.value !== null) {
+            formData.append("age", age.value)
+        }
+        formData.append("phone", "+998900000000")
+        formData.append("ismarried", false)
+
+        if (imageFile.value) {
+            formData.append("avatar", imageFile.value)
+        }
+
         const resUser = await axios.post(
             "http://localhost:8000/api/users/create",
-            {
-                email: email.value,
-                password: password.value,
-                givenname: firstName,
-                familyname: lastName,
-                gender: "male",
-                age: 29,
-                phone: "+998900000000",
-                ismarried: false
-            },
-            {
-                headers: {
-                    "Content-Type": "application/ld+json"
-                }
-            }
+            formData
         )
 
         alert("Muvaffaqiyatli royxatdan otdingiz")
@@ -65,6 +67,7 @@ async function register() {
     }
 }
 </script>
+
 <template>
     <div class="d-flex justify-content-center align-items-center min-vh-100 bg-light">
         <div class="card p-4 shadow-sm border-0" style="width: 100%; max-width: 460px; border-radius: 12px;">
@@ -101,6 +104,17 @@ async function register() {
                     />
                 </div>
 
+                <div class="mb-3">
+                    <label class="form-label text-secondary">Yosh</label>
+                    <input
+                        v-model="age"
+                        type="number"
+                        class="form-control"
+                        min="1"
+                        max="120"
+                    />
+                </div>
+
                 <div class="mb-4">
                     <label class="form-label text-secondary d-block">Rasm yuklang</label>
                     <input
@@ -110,7 +124,6 @@ async function register() {
                         @change="handleFileUpload"
                     />
                 </div>
-
                 <div class="d-flex justify-content-between align-items-center mt-3">
                     <div class="small text-muted" style="max-width: 210px;">
                         Agar hisobingiz bo&apos;lsa, quyidagi sahifaga o&apos;ting:

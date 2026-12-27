@@ -19,6 +19,33 @@ const form = ref({
     email: "",
     password: ""
 })
+const defaultAvatar = "/img/male_boy_person_people_avatar_icon_159358.png"
+
+function getUserAvatar(user) {
+    if (!user || !user.avatar) {
+        return defaultAvatar
+    }
+    const path = typeof user.avatar === "object"
+        ? `(user.avatar.contentUrl  user.avatar.url  "")`
+        : user.avatar
+
+    if (!path) return defaultAvatar
+
+    if (path.startsWith("http")) {
+        return path
+    }
+    return "http://localhost:8000" + (path.startsWith("/") ? "" : "/") + path
+}
+const avatarFile = ref(null)
+const avatarPreview = ref("")
+
+function handleAvatarChange(event) {
+    const file = event.target.files[0]
+    if (file) {
+        avatarFile.value = file
+        avatarPreview.value = URL.createObjectURL(file)
+    }
+}
 
 async function fetchUsers() {
     isLoading.value = true
@@ -97,7 +124,6 @@ function closeModal() {
     isEditing.value = false
     editingId.value = null
 }
-
 async function saveUser() {
     if (!form.value.fullName.trim()) {
         return alert("Ismni kiriting!")
@@ -122,6 +148,9 @@ async function saveUser() {
 
     try {
         if (isEditing.value) {
+            // "/api/users/10" kelsa ham faqat "10" raqamini ajratib olamiz
+            const cleanId = String(editingId.value).split("/").pop()
+
             const payload = {
                 email: form.value.email.trim(),
                 givenname: givenname,
@@ -131,23 +160,35 @@ async function saveUser() {
                 payload.password = form.value.password
             }
 
-            await client.patch(`users/${String(editingId.value).split('/').pop()}`, payload, {
+            await client.patch(`users/${cleanId}`, payload, {
                 headers: {
                     "Content-Type": "application/merge-patch+json"
                 }
             })
-        } else {
-            const payload = {
-                email: form.value.email.trim(),
-                password: form.value.password,
-                givenname: givenname,
-                familyname: familyname,
-                gender: "male",
-                ismarried: false,
-                age: 25,
-                phone: "+998905212198"
+
+            // Agar tahrirlashda yangi rasm fayli tanlangan bo'lsa, uni alohida yuklaymiz
+            const selectedFile = form.value.avatarFile || form.value.file ||  form.value.imageFile
+            if (selectedFile instanceof File) {
+                const avatarForm = new FormData()
+                avatarForm.append("avatar", selectedFile)
+                await client.post(`users/${cleanId}/avatar`, avatarForm)
             }
-            await client.post("users/create", payload)
+        } else {
+            const formData = new FormData()
+            formData.append("email", form.value.email.trim())
+            formData.append("password", form.value.password)
+            formData.append("givenname", givenname)
+            formData.append("familyname", familyname)
+            formData.append("gender", "male")
+            formData.append("ismarried", false)
+            formData.append("phone", "+998905212198")
+
+            const selectedFile = form.value.avatarFile || form.value.file || form.value.imageFile
+            if (selectedFile instanceof File) {
+                formData.append("avatar", selectedFile)
+            }
+
+            await client.post("users/create", formData)
         }
 
         closeModal()
@@ -160,9 +201,6 @@ async function saveUser() {
     }
 }
 
-onMounted(() => {
-    fetchUsers()
-})
 async function deleteUser(user) {
     const fullName = `${user.givenname || ''} ${user.familyname || ''}`.trim() || user.email
     if (!confirm(`"${fullName}" foydalanuvchisini o'chirishni tasdiqlaysizmi?`)) return
@@ -181,6 +219,9 @@ async function deleteUser(user) {
         alert("Foydalanuvchini o'chirishda xatolik yuz berdi!")
     }
 }
+onMounted(() => {
+    fetchUsers()
+})
 </script>
 <template>
     <div class="container-fluid py-4 px-4 bg-light min-vh-100">
@@ -256,7 +297,19 @@ async function deleteUser(user) {
                         <td colspan="5" class="text-center py-4 text-muted">Ma&apos;lumot topilmadi</td>
                     </tr>
                     <tr v-for="user in filteredUsers" :key="user.id">
-                        <td>{{ user.givenname }} {{ user.familyname }}</td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <img
+                                    :src="getUserAvatar(user)"
+                                    alt="Avatar"
+                                    width="36"
+                                    height="36"
+                                    class="rounded-circle object-fit-cover border"
+                                    @error="$event.target.src = '/img/male_boy_person_people_avatar_icon_159358.png'"
+                                />
+                                <span>{{ user.givenname }} {{ user.familyname }}</span>
+                            </div>
+                        </td>
                         <td>{{ user.email }}</td>
                         <td>••••••••</td>
                         <td>{{ formatDate(user.createdAt) }}</td>
@@ -285,13 +338,12 @@ async function deleteUser(user) {
                                 </svg>
                             </button>
                         </td>
-
                     </tr>
                     </tbody>
                 </table>
             </div>
         </div>
-        <div
+                   <div
             v-if="showModal"
             class="modal d-block"
             style="background: rgba(0, 0, 0, 0.35); z-index: 1055;"
@@ -328,6 +380,25 @@ async function deleteUser(user) {
                             type="password"
                             class="form-control"
                         />
+                    </div>
+                    <!-- Parol* maydonidan keyin -->
+                    <div class="mb-4">
+                        <label class="form-label small text-secondary mb-1">Avatar</label>
+                        <div class="d-flex align-items-center gap-3">
+                            <img
+                                :src="avatarPreview || '/img/male_boy_person_people_avatar_icon_159358.png'"
+                                alt="Avatar"
+                                width="45"
+                                height="45"
+                                class="rounded-circle object-fit-cover border"
+                            />
+                            <input
+                                type="file"
+                                class="form-control form-control-sm"
+                                accept="image/*"
+                                @change="handleAvatarChange"
+                            />
+                        </div>
                     </div>
 
                     <div class="text-center">

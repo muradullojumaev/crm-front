@@ -7,7 +7,7 @@ const fullName = ref("")
 const email = ref("")
 const password = ref("")
 const language = ref("uz")
-const avatarUrl = ref("https://flaticon.com")
+const avatarUrl = ref("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23dbeafe'/><circle cx='50' cy='38' r='16' fill='%23f5cba7'/><path d='M34 36 C34 24 66 24 66 36 C66 28 34 28 34 36 Z' fill='%232c3e50'/><path d='M22 92 C22 70 78 70 78 92' fill='%23e74c3c'/></svg>")
 const isSaving = ref(false)
 
 async function loadProfile() {
@@ -52,7 +52,7 @@ function handleAvatarChange(event) {
 }
 
 function removeAvatar() {
-    avatarUrl.value = "https://flaticon.com"
+    const avatarUrl = ref("https://flaticon.com")
 }
 
 async function saveChanges() {
@@ -130,10 +130,11 @@ onMounted(() => {
 
         <div class="d-flex align-items-center gap-3 mb-4 pb-4 border-bottom">
             <img
-                :src="avatarUrl"
+                :src="avatar || '/img/male_boy_person_people_avatar_icon_159358.png'"
                 alt="Avatar"
-                class="rounded-circle border bg-white"
-                style="width: 76px; height: 76px; object-fit: cover;"
+                width="64"
+                height="64"
+                class="rounded-circle object-fit-cover"
             />
             <div>
                 <div class="d-flex align-items-center gap-2 mb-1">
