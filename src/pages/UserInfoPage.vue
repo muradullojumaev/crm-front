@@ -131,7 +131,7 @@ async function saveUser() {
                 payload.password = form.value.password
             }
 
-            await client.patch(`users/${editingId.value}`, payload, {
+            await client.patch(`users/${String(editingId.value).split('/').pop()}`, payload, {
                 headers: {
                     "Content-Type": "application/merge-patch+json"
                 }
