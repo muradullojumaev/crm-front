@@ -1,9 +1,21 @@
 <script setup>
 import { useRouter } from "vue-router"
-import {ref} from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 
 const router = useRouter()
-const avatarUrl = ref("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23dbeafe'/><circle cx='50' cy='38' r='16' fill='%23f5cba7'/><path d='M34 36 C34 24 66 24 66 36 C66 28 34 28 34 36 Z' fill='%232c3e50'/><path d='M22 92 C22 70 78 70 78 92' fill='%23e74c3c'/></svg>")
+const avatarUrl = ref(localStorage.getItem('user_avatar') || '')
+
+const updateAvatar = () => {
+    avatarUrl.value = localStorage.getItem('user_avatar') || ''
+}
+
+onMounted(() => {
+    window.addEventListener('avatar-updated', updateAvatar)
+})
+
+onUnmounted(() => {
+    window.removeEventListener('avatar-updated', updateAvatar)
+})
 
 function logout() {
     localStorage.removeItem("token")
@@ -26,13 +38,13 @@ function logout() {
                 </router-link>
 
                 <!-- Foydalanuvchi avatari -->
-                <router-link to="/settings" class="my-1">
+                <!-- Foydalanuvchi avatari -->
+                <router-link v-if="avatarUrl" to="/settings" class="my-1">
                     <img
-                        src="/img/male_boy_person_people_avatar_icon_159358.png"
+                        :src="avatarUrl"
                         alt="Avatar"
-                        width="40"
-                        height="40"
-                        class="rounded-circle object-fit-cover mx-auto d-block"
+                        class="rounded-circle"
+                        style="width: 40px; height: 40px; object-fit: cover;"
                     />
                 </router-link>
 

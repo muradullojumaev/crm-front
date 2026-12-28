@@ -7,9 +7,21 @@ const fullName = ref("")
 const email = ref("")
 const password = ref("")
 const language = ref("uz")
-const avatarUrl = ref("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23dbeafe'/><circle cx='50' cy='38' r='16' fill='%23f5cba7'/><path d='M34 36 C34 24 66 24 66 36 C66 28 34 28 34 36 Z' fill='%232c3e50'/><path d='M22 92 C22 70 78 70 78 92' fill='%23e74c3c'/></svg>")
+const avatarUrl = ref(localStorage.getItem('user_avatar') || '')
 const isSaving = ref(false)
 
+const handleAvatarUpload = (event) => {
+    const file = event.target.files[0]
+    if (!file) return
+
+    const reader = new FileReader()
+    reader.onload = (e) => {
+        avatarUrl.value = e.target.result
+        localStorage.setItem('user_avatar', e.target.result)
+        window.dispatchEvent(new Event('avatar-updated'))
+    }
+    reader.readAsDataURL(file)
+}
 async function loadProfile() {
     try {
         const response = await client.get("users")
@@ -47,12 +59,20 @@ async function loadProfile() {
 function handleAvatarChange(event) {
     const file = event.target.files[0]
     if (file) {
-        avatarUrl.value = URL.createObjectURL(file)
+        const reader = new FileReader()
+        reader.onload = (e) => {
+            avatarUrl.value = e.target.result
+            localStorage.setItem('user_avatar', e.target.result)
+            window.dispatchEvent(new Event('avatar-updated'))
+        }
+        reader.readAsDataURL(file)
     }
 }
 
 function removeAvatar() {
-    const avatarUrl = ref("https://flaticon.com")
+    avatarUrl.value = ''
+    localStorage.removeItem('user_avatar')
+    window.dispatchEvent(new Event('avatar-updated'))
 }
 
 async function saveChanges() {
@@ -130,7 +150,7 @@ onMounted(() => {
 
         <div class="d-flex align-items-center gap-3 mb-4 pb-4 border-bottom">
             <img
-                :src="avatar || '/img/male_boy_person_people_avatar_icon_159358.png'"
+                :src="avatarUrl || '/img/male_boy_person_people_avatar_icon_159358.png'"
                 alt="Avatar"
                 width="64"
                 height="64"

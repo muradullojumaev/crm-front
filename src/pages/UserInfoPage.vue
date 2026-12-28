@@ -167,7 +167,8 @@ async function saveUser() {
             })
 
             // Agar tahrirlashda yangi rasm fayli tanlangan bo'lsa, uni alohida yuklaymiz
-            const selectedFile = form.value.avatarFile || form.value.file ||  form.value.imageFile
+            // O'rniga buni yozing (39-qatordagi avatarFile o'zgaruvchisini ulang):
+            const selectedFile = avatarFile.value || form.value.avatarFile || form.value.file
             if (selectedFile instanceof File) {
                 const avatarForm = new FormData()
                 avatarForm.append("avatar", selectedFile)
@@ -183,7 +184,7 @@ async function saveUser() {
             formData.append("ismarried", false)
             formData.append("phone", "+998905212198")
 
-            const selectedFile = form.value.avatarFile || form.value.file || form.value.imageFile
+            const selectedFile = avatarFile.value || form.value.avatarFile || form.value.file
             if (selectedFile instanceof File) {
                 formData.append("avatar", selectedFile)
             }
