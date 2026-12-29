@@ -8,7 +8,6 @@ const router = useRouter()
 const fullName = ref("")
 const email = ref("")
 const password = ref("")
-const age = ref("")
 const imageFile = ref(null)
 const isLoading = ref(false)
 
@@ -42,9 +41,6 @@ async function register() {
         formData.append("givenname", firstName)
         formData.append("familyname", lastName)
         formData.append("gender", "male")
-        if (age.value !== "" && age.value !== null) {
-            formData.append("age", age.value)
-        }
         formData.append("phone", "+998900000000")
         formData.append("ismarried", false)
 
@@ -103,18 +99,6 @@ async function register() {
                         required
                     />
                 </div>
-
-                <div class="mb-3">
-                    <label class="form-label text-secondary">Yosh</label>
-                    <input
-                        v-model="age"
-                        type="number"
-                        class="form-control"
-                        min="1"
-                        max="120"
-                    />
-                </div>
-
                 <div class="mb-4">
                     <label class="form-label text-secondary d-block">Rasm yuklang</label>
                     <input
